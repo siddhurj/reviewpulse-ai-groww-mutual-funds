@@ -1,14 +1,14 @@
 {
   "date": "2026-12-06",
   "top_themes": [
-    "BER vs TER clarity",
-    "SIP status and unit-allocation visibility",
-    "Portfolio amount visibility"
+    "Plan and fee clarity",
+    "Order and SIP visibility",
+    "Portfolio accuracy and trust"
   ],
-  "weekly_pulse": "# Weekly Product Pulse — Groww Mutual Funds\n**Review window:** 14 Sep–6 Dec 2026 | **Sample:** 5 posts, 5 discussions; small and non-representative.\n\n## Top themes\n1. **BER vs TER clarity:** One Groww SIP investor questioned why the expense-ratio figure on Groww was lower than a figure found elsewhere.\n2. **SIP status and unit-allocation visibility:** Users asked about unit timing and delayed returns visibility. Groww attribution is mixed; no defect is proven.\n3. **Portfolio amount visibility:** One Groww investor reported an invested-amount discrepancy; this does not prove an accounting error.\n\n## Customer excerpts\n- “The expense ratio displayed on Groww was just 0.26%...” — Reddit, 19 Nov 2026.\n- “I invest my mutual funds through groww. I have observed this pattern every time my SIP is deducted.” — Reddit, 29 Oct 2026.\n- “I noticed a discrepancy of approximately ₹14,000 in my invested amount on the Groww dashboard in September.” — Reddit, 19 Nov 2026.\n\n## Key observation\nThe clearest opportunities are expense-ratio labels and transaction progress. BER/TER confusion appears in one Groww-specific post; recurrence is not established.\n\n## Action ideas\n1. Show BER and TER together on fund details, with the latest scheme-level TER link.\n2. Show a SIP timeline: payment received → order processed → units allotted → portfolio updated.\n3. Show a “last updated” timestamp beside invested amount and returns.\n\n**Limitations:** Public posts are self-selected, not support tickets; do not infer prevalence or confirmed defects.",
+  "weekly_pulse": "# Weekly Product Pulse — Groww Mutual Funds\n**Review window:** 14 Sep–6 Dec 2026 | **Sample:** 10 public posts across 10 discussions; small, self-selected and non-representative.\n\n## Top themes\n1. **Plan and fee clarity:** Users raised questions about BER/TER and Direct vs Regular plan treatment, including MF Prime.\n2. **Order and SIP visibility:** Posts questioned NAV timing, unit-allocation progress and delayed returns visibility; reported causes are unverified.\n3. **Portfolio accuracy and trust:** Users discussed an invested-amount discrepancy and a separately reported portfolio-display dispute; neither post alone establishes a general defect.\n\n## Customer excerpts\n- “The expense ratio displayed on Groww was just 0.26%...” — Reddit, 19 Nov 2026.\n- “I invest my mutual funds through groww. I have observed this pattern every time my SIP is deducted.” — Reddit, 29 Oct 2026.\n- “I noticed a discrepancy of approximately ₹14,000 in my invested amount on the Groww dashboard in September.” — Reddit, 19 Nov 2026.\n\n## Key observation\nThe clearest product opportunity is to make plan type, expense-ratio definitions and transaction status easier to understand. Public discussions show questions and individual reports, not verified system failures or prevalence.\n\n## Action ideas\n1. Explain BER and TER together and label Direct/Regular status, including MF Prime implications.\n2. Show a timestamped SIP/order timeline from payment to unit allotment and portfolio update.\n3. Add portfolio-value reconciliation details and links to transaction history/statements.\n\n**Limitations:** Public posts are self-selected; some are category-level or discuss a reported case. Do not infer prevalence or confirmed defects.\n",
   "identified_fee_issue": {
     "issue": "Potential customer confusion between the BER shown as the primary expense-ratio figure on Groww and the broader TER.",
-    "evidence": "One Groww-specific public post in the available sample.",
+    "evidence": "One independent Groww-specific BER/TER discussion in the 10-post sample.",
     "recurrence_established": false
   },
   "explanation_bullets": [
@@ -24,7 +24,7 @@
     "https://www.amfiindia.com/ter-of-mf-schemes"
   ],
   "approval_status": "APPROVED — external actions completed separately after explicit human approval",
-  "sample_size": 5,
-  "distinct_discussions": 5,
-  "note": "This file is the local prototype output/evidence copy. The live Notion append and Gmail draft were executed separately through connected tools after approval; the Streamlit app does not directly call those services."
+  "sample_size": 10,
+  "distinct_discussions": 10,
+  "note": "Updated 10-post evidence sample. Prototype writes local files only; external Notion/Gmail actions were separately completed and verified after explicit human approval. No email was sent."
 }

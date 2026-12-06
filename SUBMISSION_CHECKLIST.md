@@ -1,7 +1,7 @@
 # Milestone 5 submission checklist
 
 - [x] Product continuity with Milestone 4: Groww Mutual Funds
-- [x] Public feedback CSV: five posts across five discussions, with dates, URLs and attribution limits
+- [x] Public feedback CSV: ten posts across ten distinct discussions, with dates, URLs and attribution limits
 - [x] Maximum five themes and top three themes
 - [x] Three verbatim customer excerpts with source attribution
 - [x] Weekly pulse under 250 words

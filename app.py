@@ -17,14 +17,14 @@ st.info("Demo boundary: the approval gate creates local JSON and email-draft fil
 
 def classify(text):
     t = str(text).lower()
-    if any(k in t for k in ["ber", "ter", "expense ratio", "brokerage", "levies"]):
-        return "BER vs TER / expense-ratio clarity"
-    if any(k in t for k in ["invested amount", "discrepancy", "dashboard"]):
-        return "Portfolio amount / dashboard visibility"
-    if any(k in t for k in ["sip", "nav", "unit", "allot", "returns"]):
-        return "SIP status and unit-allocation visibility"
-    if any(k in t for k in ["new to investing", "overwhelmed", "beginner", "confused"]):
-        return "Beginner education and fund-selection clarity"
+    if any(k in t for k in ["ber", "ter", "expense ratio", "brokerage", "levies", "direct plan", "regular plan", "mf prime", "direct vs regular"]):
+        return "Plan and fee clarity (BER/TER; Direct/Regular)"
+    if any(k in t for k in ["invested amount", "discrepancy", "dashboard", "portfolio display", "consumer court", "clarification"]):
+        return "Portfolio accuracy, transparency and trust"
+    if any(k in t for k in ["sip", "nav", "unit", "allot", "returns", "order request", "cut-off"]):
+        return "Order and SIP status / NAV visibility"
+    if any(k in t for k in ["new to investing", "overwhelmed", "beginner", "confused", "statement of account", "soa", "demat"]):
+        return "Beginner education and holding-format clarity"
     return "Other / manual review"
 
 required = {"review_id", "date", "source", "source_url", "product_scope", "review_text"}
@@ -110,7 +110,7 @@ with tab4:
             "weekly_pulse": pulse,
             "identified_fee_issue": {
                 "issue": "Potential customer confusion between the BER shown as the primary expense-ratio figure on Groww and the broader TER.",
-                "evidence": "One Groww-specific public post in the available sample.",
+                "evidence": "One independent Groww-specific BER/TER discussion in the 10-post sample.",
                 "recurrence_established": False
             },
             "explanation_bullets": [line[2:].replace("**", "") for line in fee.splitlines() if line.startswith("- ")],

@@ -1,12 +1,12 @@
 Subject: Weekly Product Pulse + Customer Clarification —
 
 # Weekly Product Pulse — Groww Mutual Funds
-**Review window:** 14 Sep–6 Dec 2026 | **Sample:** 5 posts, 5 discussions; small and non-representative.
+**Review window:** 14 Sep–6 Dec 2026 | **Sample:** 10 public posts across 10 discussions; small, self-selected and non-representative.
 
 ## Top themes
-1. **BER vs TER clarity:** One Groww SIP investor questioned why the expense-ratio figure on Groww was lower than a figure found elsewhere.
-2. **SIP status and unit-allocation visibility:** Users asked about unit timing and delayed returns visibility. Groww attribution is mixed; no defect is proven.
-3. **Portfolio amount visibility:** One Groww investor reported an invested-amount discrepancy; this does not prove an accounting error.
+1. **Plan and fee clarity:** Users raised questions about BER/TER and Direct vs Regular plan treatment, including MF Prime.
+2. **Order and SIP visibility:** Posts questioned NAV timing, unit-allocation progress and delayed returns visibility; reported causes are unverified.
+3. **Portfolio accuracy and trust:** Users discussed an invested-amount discrepancy and a separately reported portfolio-display dispute; neither post alone establishes a general defect.
 
 ## Customer excerpts
 - “The expense ratio displayed on Groww was just 0.26%...” — Reddit, 19 Nov 2026.
@@ -14,14 +14,15 @@ Subject: Weekly Product Pulse + Customer Clarification —
 - “I noticed a discrepancy of approximately ₹14,000 in my invested amount on the Groww dashboard in September.” — Reddit, 19 Nov 2026.
 
 ## Key observation
-The clearest opportunities are expense-ratio labels and transaction progress. BER/TER confusion appears in one Groww-specific post; recurrence is not established.
+The clearest product opportunity is to make plan type, expense-ratio definitions and transaction status easier to understand. Public discussions show questions and individual reports, not verified system failures or prevalence.
 
 ## Action ideas
-1. Show BER and TER together on fund details, with the latest scheme-level TER link.
-2. Show a SIP timeline: payment received → order processed → units allotted → portfolio updated.
-3. Show a “last updated” timestamp beside invested amount and returns.
+1. Explain BER and TER together and label Direct/Regular status, including MF Prime implications.
+2. Show a timestamped SIP/order timeline from payment to unit allotment and portfolio update.
+3. Add portfolio-value reconciliation details and links to transaction history/statements.
 
-**Limitations:** Public posts are self-selected, not support tickets; do not infer prevalence or confirmed defects.
+**Limitations:** Public posts are self-selected; some are category-level or discuss a reported case. Do not infer prevalence or confirmed defects.
+
 
 # Customer explainer: Why BER and TER can look different on Groww
 **Last checked: 6 December 2026**

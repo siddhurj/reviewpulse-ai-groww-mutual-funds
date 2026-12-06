@@ -4,7 +4,7 @@
 “This prototype turns public mutual-fund feedback into a weekly product update and a factual customer clarification. It continues the Groww Mutual Funds product context from Milestone 4.”
 
 **0:25–0:55 | Evidence**  
-“Here are five public posts from five discussions in the selected review window. The sample is small and self-selected. Some posts are category-level rather than confirmed Groww complaints, and the labels make that clear.”
+“Here are five public posts from ten distinct discussions in the selected review window. The sample is small and self-selected. Some posts are category-level rather than confirmed Groww complaints, and the labels make that clear.”
 
 **0:55–1:25 | Theme analysis**  
 “The keyword-assisted classifier suggests themes, but a human reviews the labels. The top themes are BER versus TER clarity, SIP status and unit-allocation visibility, and portfolio amount visibility. BER/TER confusion appears in one independent Groww-specific post only, so I do not call it recurring.”

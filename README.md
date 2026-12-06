@@ -12,10 +12,10 @@ ReviewPulse AI turns a small sample of public mutual-fund feedback into a struct
 The project continues the Milestone 4 product context: Groww Mutual Funds. The sample is broader mutual-fund app experience and does not support scheme-specific conclusions about any individual fund.
 
 ## Evidence and limitations
-- Five public posts across five discussions, dated 29 Oct–30 Nov 2026, within the selected 14 Sep–6 Dec 2026 review window.
-- Some posts are category-level and do not establish Groww attribution; this is labelled in the CSV.
+- Ten public posts across ten distinct discussions, dated 10 Oct–30 Nov 2026, within the selected 14 Sep–6 Dec 2026 review window.
+- Some posts are category-level, questions rather than complaints, or discuss a reported case; Groww attribution and evidence type are labelled in the CSV.
 - BER/TER confusion is represented by one Groww-specific post. Recurrence is **not established**.
-- SIP timing comments are user interpretations, not verified defects. The invested-amount discrepancy is a reported experience, not proof of an accounting error.
+- SIP/NAV timing comments and portfolio discrepancies are user reports or allegations, not verified defects. One discussion summarises a reported case and Groww clarification; it is not independent proof.
 - Public posts are self-selected and are not verified support tickets or representative customer research. Do not infer prevalence or confirmed product defects.
 
 ## Fee issue and official references
