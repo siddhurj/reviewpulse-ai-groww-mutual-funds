@@ -1,25 +1,30 @@
 {
   "date": "2026-12-06",
   "top_themes": [
-    "Expense-ratio clarity (BER vs TER)",
-    "SIP allocation and NAV/update visibility"
+    "BER vs TER clarity",
+    "SIP status and unit-allocation visibility",
+    "Portfolio amount visibility"
   ],
-  "weekly_pulse": "# Weekly Product Pulse — Groww Mutual Funds\n**Review window:** 14 Sep–6 Dec 2026 | **Sample:** 4 excerpts from 3 discussions; two excerpts share one thread. Small, non-representative sample.\n\n## Top themes\n1. **BER vs TER clarity:** One Groww SIP user questioned why Groww's expense-ratio figure was lower than a figure found elsewhere.\n2. **SIP update visibility:** Users in one discussion were unsure when units and fund details would update. This is not a verified platform defect.\n3. **Beginner education:** One new investor felt overwhelmed learning about mutual funds. This is category-level, not a Groww-specific complaint.\n\n## Customer excerpts\n- “The expense ratio displayed on Groww was just 0.26%...” — Reddit, 19 Nov 2026.\n- “I am new to investing... I am getting really overwhelmed.” — Reddit, 30 Nov 2026.\n- “Groww takes time to update for some funds...” — Reddit comment, 2 Nov 2026.\n\n## Key observation\nThe clearest signal is a possible BER/TER comprehension gap—not evidence of an incorrect charge. The sample is too small to call this recurring. Validate SIP update concerns against order status and AMC allotment.\n\n## Action ideas\n1. Show BER and TER together with a plain-language explanation and latest TER link.\n2. Add a SIP timeline: payment received → order sent → units allotted → portfolio updated.\n3. Add a beginner glossary for Direct/Regular plans, riskometer, expense ratio and exit load.\n\n**Limitations:** Public posts are self-selected, not support tickets. No conclusions can be made about the four SBI schemes individually.\n",
-  "identified_fee_issue": "Potential BER vs TER display confusion; one Groww-specific post in the sample. Recurrence not established.",
+  "weekly_pulse": "# Weekly Product Pulse — Groww Mutual Funds\n**Review window:** 14 Sep–6 Dec 2026 | **Sample:** 5 posts, 5 discussions; small and non-representative.\n\n## Top themes\n1. **BER vs TER clarity:** One Groww SIP investor questioned why the expense-ratio figure on Groww was lower than a figure found elsewhere.\n2. **SIP status and unit-allocation visibility:** Users asked about unit timing and delayed returns visibility. Groww attribution is mixed; no defect is proven.\n3. **Portfolio amount visibility:** One Groww investor reported an invested-amount discrepancy; this does not prove an accounting error.\n\n## Customer excerpts\n- “The expense ratio displayed on Groww was just 0.26%...” — Reddit, 19 Nov 2026.\n- “I invest my mutual funds through groww. I have observed this pattern every time my SIP is deducted.” — Reddit, 29 Oct 2026.\n- “I noticed a discrepancy of approximately ₹14,000 in my invested amount on the Groww dashboard in September.” — Reddit, 19 Nov 2026.\n\n## Key observation\nThe clearest opportunities are expense-ratio labels and transaction progress. BER/TER confusion appears in one Groww-specific post; recurrence is not established.\n\n## Action ideas\n1. Show BER and TER together on fund details, with the latest scheme-level TER link.\n2. Show a SIP timeline: payment received → order processed → units allotted → portfolio updated.\n3. Show a “last updated” timestamp beside invested amount and returns.\n\n**Limitations:** Public posts are self-selected, not support tickets; do not infer prevalence or confirmed defects.",
+  "identified_fee_issue": {
+    "issue": "Potential customer confusion between the BER shown as the primary expense-ratio figure on Groww and the broader TER.",
+    "evidence": "One Groww-specific public post in the available sample.",
+    "recurrence_established": false
+  },
   "explanation_bullets": [
-    "**BER (Base Expense Ratio)** represents the scheme's base management and operating expenses.",
-    "**TER (Total Expense Ratio)** is the broader cost measure. Under the framework described by Groww and AMFI, it includes BER plus applicable brokerage costs, transaction costs and statutory levies.",
+    "BER (Base Expense Ratio) represents the scheme's base management and operating expenses.",
+    "TER (Total Expense Ratio) is the broader cost measure. Under the framework described by Groww and AMFI, it includes BER plus applicable brokerage costs, transaction costs and statutory levies.",
     "Groww says the main expense-ratio figure shown on its fund details page is BER. That is why the number shown there may be lower than the TER disclosed elsewhere.",
     "BER and TER are not separate amounts debited from your bank account. Scheme expenses are reflected in the mutual fund's NAV.",
     "TER can change as trading activity, transaction costs and applicable statutory levies change. Check the latest monthly TER disclosure for the scheme before comparing costs.",
     "For a fuller view of the cost borne by the scheme, compare the latest TER and make sure you are comparing the same plan type (Direct or Regular)."
   ],
   "source_links": [
-    "https://www.reddit.com/r/IndianStockMarket/comments/1y05kvg/something_i_recently_discovered_about_mutual_fund/",
-    "https://www.reddit.com/r/mutualfunds/comments/1y9b6eg/confused_about_mutual_funds/",
-    "https://www.reddit.com/r/mutualfunds/comments/1xi9t1i/does_anyone_else_has_observed_this/"
+    "https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio",
+    "https://www.amfiindia.com/ter-of-mf-schemes"
   ],
-  "approval_status": "APPROVED_IN_LOCAL_DEMO",
-  "sample_size": 4,
-  "distinct_discussions": 3
+  "approval_status": "APPROVED — external actions completed separately after explicit human approval",
+  "sample_size": 5,
+  "distinct_discussions": 5,
+  "note": "This file is the local prototype output/evidence copy. The live Notion append and Gmail draft were executed separately through connected tools after approval; the Streamlit app does not directly call those services."
 }

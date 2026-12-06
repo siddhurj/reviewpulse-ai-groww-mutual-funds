@@ -12,19 +12,22 @@ OUT.mkdir(exist_ok=True)
 
 st.title("ReviewPulse AI")
 st.caption("Groww Mutual Funds · Customer feedback → Product pulse → Customer clarification")
-st.info("Prototype mode: approval-gated actions write local demo files. They do not call Google Docs or Gmail and never send an email.")
+st.info("Demo boundary: the approval gate creates local JSON and email-draft files only. The real Notion append and Gmail draft for the 6 Dec 2026 run were completed separately after explicit human approval. This Streamlit app does not call Gmail/Notion APIs and never sends email.")
+
 
 def classify(text):
     t = str(text).lower()
     if any(k in t for k in ["ber", "ter", "expense ratio", "brokerage", "levies"]):
-        return "Expense-ratio clarity (BER vs TER)"
-    if any(k in t for k in ["sip", "nav", "unit", "allot", "update"]):
-        return "SIP allocation and NAV/update visibility"
+        return "BER vs TER / expense-ratio clarity"
+    if any(k in t for k in ["invested amount", "discrepancy", "dashboard"]):
+        return "Portfolio amount / dashboard visibility"
+    if any(k in t for k in ["sip", "nav", "unit", "allot", "returns"]):
+        return "SIP status and unit-allocation visibility"
     if any(k in t for k in ["new to investing", "overwhelmed", "beginner", "confused"]):
         return "Beginner education and fund-selection clarity"
     return "Other / manual review"
 
-required = {"review_id","date","source","source_url","product_scope","review_text"}
+required = {"review_id", "date", "source", "source_url", "product_scope", "review_text"}
 uploaded = st.sidebar.file_uploader("Upload feedback CSV", type=["csv"])
 try:
     df = pd.read_csv(uploaded) if uploaded else pd.read_csv(DATA)
@@ -55,22 +58,22 @@ if filtered.empty:
     st.warning("No feedback falls within this date range.")
     st.stop()
 
-a,b,c = st.columns(3)
-a.metric("Feedback excerpts", len(filtered))
-b.metric("Distinct discussions", filtered["source_url"].nunique())
-c.metric("Suggested themes", filtered["suggested_theme"].nunique())
+col1, col2, col3 = st.columns(3)
+col1.metric("Feedback posts", len(filtered))
+col2.metric("Distinct discussions", filtered["source_url"].nunique())
+col3.metric("Suggested themes", filtered["suggested_theme"].nunique())
 
 tab1, tab2, tab3, tab4 = st.tabs(["1 · Feedback", "2 · Theme analysis", "3 · Outputs", "4 · Approval"])
 
 with tab1:
     st.subheader("Customer feedback sample")
-    cols = [x for x in ["review_id","date","source","product_scope","theme","review_text","source_url","confidence"] if x in filtered.columns]
+    cols = [x for x in ["review_id", "date", "source", "product_scope", "theme", "review_text", "source_url", "confidence"] if x in filtered.columns]
     st.dataframe(filtered[cols], use_container_width=True, hide_index=True)
     st.download_button("Download filtered feedback CSV", filtered.to_csv(index=False).encode("utf-8"), "filtered_feedback.csv", "text/csv")
 
 with tab2:
     st.subheader("Theme suggestions")
-    st.caption("Keyword-assisted suggestions. Edit labels before approval; the model does not infer verified root causes.")
+    st.caption("Keyword-assisted suggestions. Review and edit labels; the classifier does not establish root causes or prevalence.")
     options = sorted(set(filtered["suggested_theme"].tolist() + ["Other / manual review"]))
     for idx, row in filtered.iterrows():
         current = row["theme"] if row["theme"] in options else row["suggested_theme"]
@@ -84,8 +87,7 @@ with tab2:
 
 with tab3:
     st.subheader("Weekly product pulse")
-    pulse_path = OUT / "weekly_product_pulse.md"
-    pulse = pulse_path.read_text(encoding="utf-8")
+    pulse = (OUT / "weekly_product_pulse.md").read_text(encoding="utf-8")
     st.markdown(pulse)
     st.download_button("Download weekly pulse", pulse, "weekly_product_pulse.md", "text/markdown")
     st.divider()
@@ -96,27 +98,32 @@ with tab3:
 
 with tab4:
     st.subheader("Human approval gate")
-    st.warning("Review the evidence and wording first. The app writes the JSON record and email draft file only after explicit approval.")
-    st.markdown("**Planned actions after approval**")
-    st.markdown("- Append a structured record (local demo JSON file)\n- Prepare a Gmail draft text file\n- Never send an email automatically")
-    reviewed = st.checkbox("I have reviewed the feedback, themes, weekly pulse and fee explainer.")
-    approved = st.checkbox("I explicitly approve creating the local record and draft content.")
-    if st.button("Approve and create demo records", type="primary", disabled=not (reviewed and approved)):
+    st.warning("Read the source evidence and both outputs before approving. The button below only creates local demo files; it does not trigger the separate live Notion or Gmail actions.")
+    st.markdown("**Local demo actions after approval**\n- Write the structured record to `outputs/approval_record.json`\n- Prepare `outputs/gmail_draft_text.txt`\n- Never send an email")
+    reviewed = st.checkbox("I have reviewed the feedback, theme labels, weekly pulse and fee explainer.")
+    approved = st.checkbox("I explicitly approve creating these local demo files.")
+    if st.button("Approve and create local demo files", type="primary", disabled=not (reviewed and approved)):
         top_themes = filtered["theme"].value_counts().head(3).index.tolist()
         record = {
             "date": date.today().isoformat(),
             "top_themes": top_themes,
             "weekly_pulse": pulse,
-            "identified_fee_issue": "Potential BER vs TER display confusion; one Groww-specific post in the sample. Recurrence not established.",
-            "explanation_bullets": [line[2:] for line in fee.splitlines() if line.startswith("- ")],
-            "source_links": filtered["source_url"].dropna().unique().tolist(),
+            "identified_fee_issue": {
+                "issue": "Potential customer confusion between the BER shown as the primary expense-ratio figure on Groww and the broader TER.",
+                "evidence": "One Groww-specific public post in the available sample.",
+                "recurrence_established": False
+            },
+            "explanation_bullets": [line[2:].replace("**", "") for line in fee.splitlines() if line.startswith("- ")],
+            "source_links": ["https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio", "https://www.amfiindia.com/ter-of-mf-schemes"],
             "approval_status": "APPROVED_IN_LOCAL_DEMO",
             "sample_size": len(filtered),
-            "distinct_discussions": int(filtered["source_url"].nunique())
+            "distinct_discussions": int(filtered["source_url"].nunique()),
+            "note": "Local demo only; no external Notion/Gmail action was called."
         }
-        (OUT / "approval_record.json").write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
-        email = "Subject: Weekly Product Pulse + Customer Clarification — BER vs TER\n\n" + pulse + "\n\n" + fee
+        record_text = json.dumps(record, indent=2, ensure_ascii=False)
+        (OUT / "approval_record.json").write_text(record_text, encoding="utf-8")
+        email = "Subject: Weekly Product Pulse + Customer Clarification —\n\n" + pulse + "\n\n" + fee
         (OUT / "gmail_draft_text.txt").write_text(email, encoding="utf-8")
-        st.success("Approval recorded. Local JSON and email draft text have been created. No email was sent.")
-        st.download_button("Download approval record", json.dumps(record, indent=2, ensure_ascii=False), "approval_record.json", "application/json")
+        st.success("Local approval record and email-draft text created. No external service was called and no email was sent.")
+        st.download_button("Download approval record", record_text, "approval_record.json", "application/json")
         st.download_button("Download email draft text", email, "gmail_draft_text.txt", "text/plain")

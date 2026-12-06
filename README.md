@@ -1,59 +1,54 @@
 # ReviewPulse AI — Groww Mutual Funds | NextLeap Milestone 5
 
 ## Project overview
-ReviewPulse AI is a prototype workflow that converts public customer feedback into:
-1. A structured feedback dataset and theme analysis (maximum five themes).
-2. A weekly product pulse (maximum 250 words).
-3. A factual customer-facing explainer for a fee/charge confusion point.
-4. An approval-gated structured record and email draft.
+ReviewPulse AI turns a small sample of public mutual-fund feedback into a structured product update and a factual customer clarification. It includes:
+1. A CSV feedback dataset and keyword-assisted theme suggestions (maximum five themes).
+2. A weekly product pulse (under 250 words) with three attributed excerpts and three action ideas.
+3. A neutral BER/TER explainer (six bullets, two official references and a last-checked date).
+4. A human approval gate that creates local JSON and email-draft artefacts.
+5. A separately executed and verified live Notion append and Gmail draft for the 6 Dec 2026 run (see `MCP_ACTION_EVIDENCE.md`).
 
 ## Product context
-The project continues the Milestone 4 product context: Groww mutual funds. The earlier chatbot focused on SBI Large Cap, SBI Flexicap, SBI ELSS Tax Saver and SBI Small Cap. This public feedback sample is broader Groww/mutual-fund experience and does **not** support scheme-specific conclusions about those four SBI schemes.
+The project continues the Milestone 4 product context: Groww Mutual Funds. The sample is broader mutual-fund app experience and does not support scheme-specific conclusions about any individual fund.
 
 ## Evidence and limitations
-- Included sample: four public excerpts from three discussions in the recent review window.
-- Two excerpts come from one Reddit discussion; they are not independent reviews.
-- The sample is small, self-selected and not representative of Groww customers.
-- The BER/TER confusion is one clearly documented Groww-specific example in this sample. Recurrence is **not established**.
-- Some posts relate to mutual funds generally rather than a verified Groww complaint. Their product scope is labelled in the CSV.
-- Do not interpret these findings as verified support tickets, sentiment prevalence, or proof of a platform defect.
+- Five public posts across five discussions, dated 29 Oct–30 Nov 2026, within the selected 14 Sep–6 Dec 2026 review window.
+- Some posts are category-level and do not establish Groww attribution; this is labelled in the CSV.
+- BER/TER confusion is represented by one Groww-specific post. Recurrence is **not established**.
+- SIP timing comments are user interpretations, not verified defects. The invested-amount discrepancy is a reported experience, not proof of an accounting error.
+- Public posts are self-selected and are not verified support tickets or representative customer research. Do not infer prevalence or confirmed product defects.
 
-## Fee issue
-A user questioned why the expense ratio shown on Groww differed from a larger figure found elsewhere. Groww's own explanation says the primary figure displayed on the fund detail page is BER, while TER is broader and includes applicable brokerage, transaction costs and statutory levies. AMFI publishes TER disclosures.
-
-Official sources:
-- Groww: https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio
-- AMFI: https://www.amfiindia.com/ter-of-mf-schemes
+## Fee issue and official references
+The identified issue is a potential comprehension gap between the BER displayed on Groww and the broader TER disclosed elsewhere. One independent Groww-specific post supports treating this as an early signal, not a recurring issue.
+- Groww BER explanation: https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio
+- AMFI TER disclosures: https://www.amfiindia.com/ter-of-mf-schemes
 
 ## Run locally
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
-The app loads the included CSV by default. You can upload another CSV with columns:
-`review_id,date,source,source_url,product_scope,review_text`
-Optional columns include `theme`, `rating`, `evidence_type`, and `confidence`.
+The app loads `data/groww_mutual_fund_public_feedback.csv` by default. An uploaded CSV must include `review_id,date,source,source_url,product_scope,review_text`; optional fields include `theme`, `rating`, `evidence_type` and `confidence`.
 
-## Human approval and MCP design
-The app includes two approval checkboxes. No local record or email draft file is created until the user confirms review and explicitly approves. After approval, it writes:
-- `outputs/approval_record.json`
-- `outputs/gmail_draft_text.txt`
+## Approval gate and MCP action boundary
+The Streamlit prototype has two explicit checkboxes: review completed and local-file creation approved. Only then does it write `outputs/approval_record.json` and `outputs/gmail_draft_text.txt`. This is a **local simulation** of the action stage; it does not invoke external services from the app.
 
-This packaged prototype simulates the MCP actions locally. In a connected production workflow, the same approval checkpoint would precede:
-- a Notes/Docs append action, and
-- Gmail `create_draft` (not send).
+For the 6 Dec 2026 milestone run, after separate explicit human approval:
+- The structured record was appended to the private Notion project document and verified by fetching the page.
+- A Gmail draft with subject `Weekly Product Pulse + Customer Clarification —` was created and retrieved for verification. It remains a draft; it was not sent.
 
-The Streamlit app itself does not call Gmail or Google Docs APIs. The Gmail draft in the app is a local text artefact; create a real Gmail draft only after reviewing and approving its exact contents. No email is ever auto-sent.
+Evidence links and implementation boundary are documented in `MCP_ACTION_EVIDENCE.md`. The live Notion/Gmail actions were performed through connected assistant tools, not by the deployed Streamlit process. A production-grade app integration would require authenticated server-side MCP/API credentials, permission handling, audit logging and a confirmation step immediately before each external write.
 
-## Project files
-- `app.py` — Streamlit prototype
-- `data/groww_mutual_fund_public_feedback.csv` — feedback data and source metadata
-- `outputs/weekly_product_pulse.md` — weekly update
-- `outputs/fee_explainer.md` — customer explainer
-- `outputs/approval_record.json` — structured record schema/sample
-- `outputs/gmail_draft_text.txt` — draft content preview
-- `sources.md` — source list and collection notes
-- `WORKFLOW.md` — workflow and approval architecture
-- `DEMO_SCRIPT.md` — 3-minute demo narration
+## Files
+- `app.py` — Streamlit prototype and local approval simulation
+- `data/groww_mutual_fund_public_feedback.csv` — public feedback sample with scope and evidence notes
+- `outputs/weekly_product_pulse.md` — weekly product pulse
+- `outputs/fee_explainer.md` — customer-facing fee explainer
+- `outputs/approval_record.json` — structured record matching the assignment schema
+- `outputs/gmail_draft_text.txt` — draft text preview
+- `sources.md` — source URLs and collection notes
+- `WORKFLOW.md` — workflow and control boundary
+- `MCP_ACTION_EVIDENCE.md` — proof references for separate live Notion/Gmail actions
+- `DEMO_SCRIPT.md` — concise demo narration
 - `LINKEDIN_POST.md` — LinkedIn post draft
-- `SUBMISSION_CHECKLIST.md` — final submission checklist
+- `SUBMISSION_CHECKLIST.md` — submission status
