@@ -1,0 +1,41 @@
+Subject: Weekly Product Pulse + Customer Clarification — BER vs TER
+
+# Weekly Product Pulse — Groww Mutual Funds
+**Review window:** 14 Sep–6 Dec 2026 | **Sample:** 4 excerpts from 3 discussions; two excerpts share one thread. Small, non-representative sample.
+
+## Top themes
+1. **BER vs TER clarity:** One Groww SIP user questioned why Groww's expense-ratio figure was lower than a figure found elsewhere.
+2. **SIP update visibility:** Users in one discussion were unsure when units and fund details would update. This is not a verified platform defect.
+3. **Beginner education:** One new investor felt overwhelmed learning about mutual funds. This is category-level, not a Groww-specific complaint.
+
+## Customer excerpts
+- “The expense ratio displayed on Groww was just 0.26%...” — Reddit, 19 Nov 2026.
+- “I am new to investing... I am getting really overwhelmed.” — Reddit, 30 Nov 2026.
+- “Groww takes time to update for some funds...” — Reddit comment, 2 Nov 2026.
+
+## Key observation
+The clearest signal is a possible BER/TER comprehension gap—not evidence of an incorrect charge. The sample is too small to call this recurring. Validate SIP update concerns against order status and AMC allotment.
+
+## Action ideas
+1. Show BER and TER together with a plain-language explanation and latest TER link.
+2. Add a SIP timeline: payment received → order sent → units allotted → portfolio updated.
+3. Add a beginner glossary for Direct/Regular plans, riskometer, expense ratio and exit load.
+
+**Limitations:** Public posts are self-selected, not support tickets. No conclusions can be made about the four SBI schemes individually.
+
+
+# Customer explainer: Why BER and TER can look different on Groww
+**Last checked: 6 December 2026**
+
+- **BER (Base Expense Ratio)** represents the scheme's base management and operating expenses.
+- **TER (Total Expense Ratio)** is the broader cost measure. Under the framework described by Groww and AMFI, it includes BER plus applicable brokerage costs, transaction costs and statutory levies.
+- Groww says the main expense-ratio figure shown on its fund details page is BER. That is why the number shown there may be lower than the TER disclosed elsewhere.
+- BER and TER are not separate amounts debited from your bank account. Scheme expenses are reflected in the mutual fund's NAV.
+- TER can change as trading activity, transaction costs and applicable statutory levies change. Check the latest monthly TER disclosure for the scheme before comparing costs.
+- For a fuller view of the cost borne by the scheme, compare the latest TER and make sure you are comparing the same plan type (Direct or Regular).
+
+**Official sources**
+1. Groww — Why the app displays BER: https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio
+2. AMFI — Total Expense Ratio disclosures: https://www.amfiindia.com/ter-of-mf-schemes
+
+*This is a factual explanation, not investment advice or a recommendation to buy, sell or switch a fund.*
